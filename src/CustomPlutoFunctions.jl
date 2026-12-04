@@ -220,6 +220,56 @@ function multi_values(  pluto_ui_elements::Union{Tuple , AbstractVector} ,
                 _names = (keys(names)...,)
                 vs = map(unary_operator, (values(names)...,))
                 multi_values_table(pluto_elements , _names ; column_names = column_names , fontsize = fontsize , default_values = vs, defaults = defaults, title = title , common_gui_kwargs...)
-        end
+    end
+    
+    function drawing_board() 
+            return @htl("""
+                            <div>
+                                <canvas id="paint" width="600" height="400" style="border: 1px solid #ccc; cursor: crosshair; background: white;"></canvas>
+                                <br>
+                                <button id="clear">Очистить</button>
+                                <script>
+                                    const div = currentScript.parentElement;
+                                    const canvas = div.querySelector("#paint");
+                                    const ctx = canvas.getContext("2d");
+                                    const clearBtn = div.querySelector("#clear");
+                                    
+                                    let isDrawing = false;
+                                    let strokes = [];
+                                    let currentStroke = [];
 
+                                    canvas.addEventListener("mousedown", (e) => {
+                                        isDrawing = true;
+                                        currentStroke = [[e.offsetX, e.offsetY]];
+                                        ctx.beginPath();
+                                        ctx.moveTo(e.offsetX, e.offsetY);
+                                    });
+
+                                    canvas.addEventListener("mousemove", (e) => {
+                                        if (!isDrawing) return;
+                                        currentStroke.push([e.offsetX, e.offsetY]);
+                                        ctx.lineTo(e.offsetX, e.offsetY);
+                                        ctx.stroke();
+                                    });
+
+                                    window.addEventListener("mouseup", () => {
+                                        if (!isDrawing) return;
+                                        isDrawing = false;
+                                        strokes.push(currentStroke);
+                                        div.value = strokes;
+                                        div.dispatchEvent(new CustomEvent("input"));
+                                    });
+
+                                    clearBtn.addEventListener("click", () => {
+                                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                                        strokes = [];
+                                        div.value = strokes;
+                                        div.dispatchEvent(new CustomEvent("input"));
+                                    });
+
+                                    div.value = [];
+                                </script>
+                            </div>
+                            """)
+            end     
 end
