@@ -60,6 +60,44 @@ end
 # ╔═╡ 5c293fd8-21f2-4e76-be83-db540231d914
 drw
 
+# ╔═╡ b6f43742-4e3d-4c5a-8d86-4f91c25fbbf1
+md"""## Примеры элементов управления из README"""
+
+# ╔═╡ 1cc52980-f8c7-4616-b179-944c55e293c2
+begin
+	readme_ranges = ntuple(_ -> range(0, 200, length=2001), 6)
+	readme_initial_values = (20.0, 40.0, 90.0, 90.0, 120.0, 120.0)
+	@bind readme_trajectory_regime CPF.multi_values_table(
+		Slider,
+		(:t1, :t2, :t3, :t4, :t5, :t6);
+		default_values=readme_ranges,
+		defaults=readme_initial_values,
+		title="Trajectory regime",
+		show_value=true,
+	)
+end
+
+# ╔═╡ 169f8d2b-b09f-46a2-bcbb-a487ab098120
+@bind readme_settings CPF.multi_values(
+	Slider,
+	(:start, :stop);
+	default_values=(0:100, 0:100),
+	defaults=(10, 80),
+	title="Start and stop",
+	show_value=true,
+)
+
+# ╔═╡ d11c3fb9-0ddc-4c5d-b573-c187fc727a2e
+@bind readme_controls CPF.multi_values_table(
+	(Slider, CheckBox, TextField),
+	(:level, :enabled, :comment);
+	default_values=(0:10, false, 30),
+	defaults=(4, true, "Seminar notes"),
+	title="Mixed controls",
+	show_value=true,
+	placeholder="Type here",
+)
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -462,5 +500,9 @@ version = "1.64.0+1"
 # ╟─8ccf8bb9-1402-4fa7-b9b3-29e57ba0c59c
 # ╠═b5ac5167-4480-41e8-91a0-35a062e7b506
 # ╠═5c293fd8-21f2-4e76-be83-db540231d914
+# ╟─b6f43742-4e3d-4c5a-8d86-4f91c25fbbf1
+# ╠═1cc52980-f8c7-4616-b179-944c55e293c2
+# ╠═169f8d2b-b09f-46a2-bcbb-a487ab098120
+# ╠═d11c3fb9-0ddc-4c5d-b573-c187fc727a2e
 # ╟─00000000-0000-0000-0000-000000000001
 # ╟─00000000-0000-0000-0000-000000000002

@@ -54,6 +54,10 @@ initial_values = (20.0, 40.0, 90.0, 90.0, 120.0, 120.0)
 )
 ```
 
+<p align="center">
+  <img src="docs/images/pluto-controls-table.png" alt="Six sliders shown in a table" width="85%">
+</p>
+
 `trajectory_regime` is a named tuple keyed by `:t1` through `:t6`.
 
 The same controls can be shown as a list instead of a table:
@@ -68,6 +72,10 @@ The same controls can be shown as a list instead of a table:
 )
 ```
 
+<p align="center">
+  <img src="docs/images/pluto-controls-list.png" alt="Start and stop sliders shown as a list" width="70%">
+</p>
+
 Widget types can be mixed. Shared keywords are passed only to constructors
 that declare them:
 
@@ -81,6 +89,10 @@ that declare them:
     placeholder="Type here",
 )
 ```
+
+<p align="center">
+  <img src="docs/images/pluto-controls-mixed.png" alt="Mixed slider, checkbox, and text field controls" width="85%">
+</p>
 
 The slider's `max_steps` can be provided explicitly. If a slider has more than
 1,000 values and its requested default is present in that vector, the full
