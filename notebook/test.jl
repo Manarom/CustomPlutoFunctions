@@ -43,7 +43,7 @@ begin
 	add_edge!(g, 2, 4)
 	add_edge!(g, 3, 4)
 	
-	CPF.block_diagram(g; labels=["Вход", "Шаг A", "Шаг B", "Выход"], ncols=2)
+	CPF.block_diagram(g; labels=["Вход", "Шаг A", "Шаг B", "Выход"])
 
 end
 
@@ -459,7 +459,7 @@ version = "1.64.0+1"
 # ╠═6857c64d-dec5-491c-b9d4-729811ebafcf
 # ╠═201db828-fa27-4dcd-ae90-96ba7048c93c
 # ╠═47e297ce-4817-4d1a-a71d-68ee9ba6855b
-# ╠═8ccf8bb9-1402-4fa7-b9b3-29e57ba0c59c
+# ╟─8ccf8bb9-1402-4fa7-b9b3-29e57ba0c59c
 # ╠═b5ac5167-4480-41e8-91a0-35a062e7b506
 # ╠═5c293fd8-21f2-4e76-be83-db540231d914
 # ╟─00000000-0000-0000-0000-000000000001

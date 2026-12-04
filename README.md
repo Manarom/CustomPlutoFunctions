@@ -111,6 +111,10 @@ edges = [
 block_diagram(nodes; edges)
 ```
 
+<p align="center">
+  <img src="docs/images/matrix-diagram.png" alt="Block diagram rendered from a matrix" width="70%">
+</p>
+
 ### Graphs.jl input
 
 Pass a directed graph directly, or convert it to the matrix and edge arguments
@@ -132,6 +136,10 @@ block_diagram(
 )
 ```
 
+<p align="center">
+  <img src="docs/images/graph-diagram.png" alt="Block diagram rendered from a directed graph" width="70%">
+</p>
+
 By default, vertices are placed in a near-square grid in vertex order. Set
 `ncols` to choose the number of columns, or pass `positions`, a dictionary
 mapping every vertex to a `(row, column)` tuple. Graph diagrams require a
@@ -142,6 +150,10 @@ directed graph and currently do not support self-loops.
 ```julia
 @bind strokes drawing_board()
 ```
+
+<p align="center">
+  <img src="docs/images/drawing-board.png" alt="Drawing board with red and blue pen strokes" width="80%">
+</p>
 
 The board supports mouse, touch, and stylus input. It offers black, red, blue,
 and green pens; adjustable width; an eraser; undo/redo; clear; and PNG/SVG
