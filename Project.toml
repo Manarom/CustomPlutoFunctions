@@ -1,3 +1,8 @@
+name = "CustomPlutoFunctions"
+uuid = "dbae44ed-5741-4516-b1ad-20bba264af29"
+version = "0.0.1"
+authors = ["Roman Mironov"]
+
 [deps]
 HypertextLiteral = "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2"
 PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
